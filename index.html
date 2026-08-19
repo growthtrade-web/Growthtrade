@@ -12,24 +12,24 @@
     overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;     
     overscroll-behavior-y: contain;    
   }    
-  .app-shell { display: flex; flex-direction: column; height: 100dvh; }    
-  header { height: 50px; display: flex; align-items: center; justify-content: center; border-bottom: 2px solid var(--neon); background: #000; z-index: 100; }    
-  header h1 { font-size: 18px; color: var(--neon); text-shadow: 0 0 10px var(--neon); letter-spacing: 1px; }    
-  main { flex: 1; position: relative; overflow: hidden; background: #000; }    
-  nav { height: var(--nav-h); background: #000; display: flex; border-top: 1px solid #333; padding-bottom: env(safe-area-inset-bottom, 15px); overflow-x: auto; }    
-  nav button { flex: 1; min-width: 70px; background: none; border: none; color: #666; font-size: 9px; font-weight: bold; text-transform: uppercase; cursor: pointer; transition: 0.2s; }    
-  nav button.active { color: var(--neon); border-top: 3px solid var(--neon); background: linear-gradient(to top, rgba(0, 255, 136, 0.1), transparent); }    
-  #content-area { animation: fadeIn 0.3s ease; height: 100%; width: 100%; }    
-  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }    
-  .map-tabs { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; background: rgba(0,0,0,0.95); padding: 5px; border-radius: 30px; border: 1px solid #444; z-index: 2000; }    
-  .map-tabs button { background: #222; border: none; color: #aaa; padding: 6px 12px; border-radius: 20px; font-size: 10px; }    
+  .app-shell { display: flex; flex-direction: column; height: 100dvh; }
+  header { height: 50px; display: flex; align-items: center; justify-content: center; border-bottom: 2px solid var(--neon); background: #000; z-index: 100; }
+  header h1 { font-size: 18px; color: var(--neon); text-shadow: 0 0 10px var(--neon); letter-spacing: 1px; }
+  main { flex: 1; position: relative; overflow: hidden; background: #000; }
+  nav { height: var(--nav-h); background: #000; display: flex; border-top: 1px solid #333; padding-bottom: env(safe-area-inset-bottom, 15px); overflow-x: auto; }
+  nav button { flex: 1; min-width: 70px; background: none; border: none; color: #666; font-size: 9px; font-weight: bold; text-transform: uppercase; cursor: pointer; transition: 0.2s; }
+  nav button.active { color: var(--neon); border-top: 3px solid var(--neon); background: linear-gradient(to top, rgba(0, 255, 136, 0.1), transparent); }
+  #content-area { animation: fadeIn 0.3s ease; height: 100%; width: 100%; }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .map-tabs { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; background: rgba(0,0,0,0.95); padding: 5px; border-radius: 30px; border: 1px solid #444; z-index: 2000; }
+  .map-tabs button { background: #222; border: none; color: #aaa; padding: 6px 12px; border-radius: 20px; font-size: 10px; }
   .map-tabs button.active-sub { background: var(--neon); color: #000; font-weight: bold; }
 
   /* Prediction Section */
   .prediction-page {
     height: 100%;
     overflow-y: auto;
-    padding: 20px 15px;
+    padding: 35px 15px;
     background: #000;
   }
 
@@ -46,57 +46,28 @@
     text-align: center;
     color: #888;
     font-size: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 35px;
   }
 
   .prediction-card {
     border: 1px solid #333;
     border-radius: 12px;
-    padding: 16px;
+    padding: 22px;
     margin-bottom: 15px;
     background: #080808;
   }
 
   .prediction-card h2 {
     font-size: 18px;
-    margin-bottom: 14px;
+    margin-bottom: 10px;
     color: white;
   }
 
-  .prediction-buttons {
-    display: flex;
-    gap: 10px;
-  }
-
-  .prediction-buttons button {
-    flex: 1;
-    padding: 14px;
-    border-radius: 8px;
-    font-size: 14px;
+  .prediction-value {
+    font-size: 22px;
     font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-  }
-
-  .call-btn {
-    border: 1px solid #00ff88;
-    background: #001f12;
-    color: #00ff88;
-  }
-
-  .put-btn {
-    border: 1px solid #ff4444;
-    background: #200000;
-    color: #ff4444;
-  }
-
-  .prediction-buttons button.selected {
-    opacity: 1;
-    transform: scale(1.02);
-  }
-
-  .prediction-buttons button:not(.selected) {
-    opacity: 0.45;
+    color: var(--neon);
+    text-align: left;
   }
 </style>    
 </head>    
@@ -109,7 +80,7 @@
     <button class="active" onclick="loadWidget('crypto', this)">Crypto</button>    
     <button onclick="loadWidget('india_stocks', this)">India</button>    
     <button onclick="loadWidget('market_stats', this)">Indices</button>
-    <button onclick="loadWidget('prediction', this)">Prediction</button>    
+    <button onclick="loadWidget('prediction', this)">Prediction</button>
     <button onclick="loadWidget('charts', this)">Charts</button>    
     <button onclick="loadWidget('events', this)">Events</button>    
     <button onclick="loadWidget('heatmap', this)">Map</button>    
@@ -144,15 +115,12 @@ function loadWidget(type, btn) {
     renderScript("https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js", {    
       "colorTheme": "dark", "showChart": true, "locale": "en", "width": "100%", "height": "100%", "showSymbolLogo": true, "tabs": [    
         { "title": "Global Live Indices", "symbols": [    
-            /* Asia & Pacific */    
             {"s": "INDEX:HSI", "d": "Hang Seng (HK)"},    
             {"s": "INDEX:STI", "d": "Straits Times (SG)"},    
-            /* Americas */    
             {"s": "FOREXCOM:SPX500", "d": "S&P 500 (US)"},     
             {"s": "FOREXCOM:NSXUSD", "d": "Nasdaq 100 (US)"},     
             {"s": "FOREXCOM:DJI", "d": "Dow Jones (US)"},    
             {"s": "TSX:TSX", "d": "TSX (Canada)"},    
-            /* Europe */    
             {"s": "INDEX:DAX", "d": "DAX 40 (Germany)"},      
             {"s": "INDEX:CAC40", "d": "CAC 40 (France)"},    
             {"s": "INDEX:FTSEMIB", "d": "FTSE MIB (Italy)"},    
@@ -163,7 +131,6 @@ function loadWidget(type, btn) {
     });    
   }
 
-  /* NEW: NIFTY & SENSEX PREDICTION */
   else if (type === 'prediction') {
     container.innerHTML = `
       <div class="prediction-page">
@@ -178,30 +145,12 @@ function loadWidget(type, btn) {
 
         <div class="prediction-card">
           <h2>NIFTY</h2>
-
-          <div class="prediction-buttons">
-            <button class="call-btn selected" onclick="selectPrediction(this)">
-              CALL
-            </button>
-
-            <button class="put-btn" onclick="selectPrediction(this)">
-              PUT
-            </button>
-          </div>
+          <div class="prediction-value">CALL</div>
         </div>
 
         <div class="prediction-card">
           <h2>SENSEX</h2>
-
-          <div class="prediction-buttons">
-            <button class="call-btn selected" onclick="selectPrediction(this)">
-              CALL
-            </button>
-
-            <button class="put-btn" onclick="selectPrediction(this)">
-              PUT
-            </button>
-          </div>
+          <div class="prediction-value">PUT</div>
         </div>
 
       </div>
@@ -225,16 +174,6 @@ function loadWidget(type, btn) {
     runHeatmap('crypto', 'm1');    
   }    
 }    
-
-function selectPrediction(button) {
-  const parent = button.parentElement;
-
-  parent.querySelectorAll('button').forEach(b => {
-    b.classList.remove('selected');
-  });
-
-  button.classList.add('selected');
-}
     
 function runHeatmap(market, btnId) {    
   const display = document.getElementById('map-render');    
