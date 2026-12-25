@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,10 +6,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>Growth Trade Community</title>
 
-<!-- Existing PWA settings preserved -->
 <link rel="manifest" href="/Growthtrade/manifest.json">
 <meta name="theme-color" content="#080b0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Growth Trade">
+<link rel="apple-touch-icon" href="/Growthtrade/icons/icon-192.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,14 +66,12 @@ main{flex:1;min-height:0;position:relative;overflow:hidden;background:transparen
 #content-area{height:100%;width:100%;animation:fadeIn .28s ease;position:relative}
 @keyframes fadeIn{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 
-/* TradingView embeds remain functional and fill the available view */
 #content-area>iframe,#content-area iframe{max-width:100%}
 #content-area>div:not(.prediction-page):not(.map-tabs){min-height:100%}
 #content-area [id="tv_chart"]{height:100%!important;min-height:100%}
 #content-area .tradingview-widget-container{height:100%;width:100%}
 #content-area .tradingview-widget-container iframe{height:100%;width:100%}
 
-/* Premium bottom navigation */
 nav{
   min-height:var(--nav-h);height:var(--nav-h);display:flex;align-items:stretch;justify-content:space-around;
   background:rgba(13,18,15,.96);border-top:1px solid rgba(255,255,255,.09);
@@ -96,7 +96,6 @@ nav button.active{color:var(--neon);background:linear-gradient(180deg,rgba(0,229
 nav button.active::before{filter:none;opacity:1;text-shadow:0 0 12px rgba(0,229,138,.5)}
 nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27%;height:2px;border-radius:0 0 5px 5px;background:var(--neon);box-shadow:0 0 12px rgba(0,229,138,.65)}
 
-/* Heatmap selector */
 .map-tabs{
   position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px;
   background:rgba(13,18,15,.94);padding:5px;border-radius:30px;border:1px solid var(--line);
@@ -105,7 +104,6 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
 .map-tabs button{background:transparent;border:0;color:#a0aca5;padding:8px 15px;border-radius:22px;font-size:11px;font-weight:700}
 .map-tabs button.active-sub{background:var(--neon);color:#04130b;box-shadow:0 3px 12px rgba(0,229,138,.22)}
 
-/* Market prediction page */
 .prediction-page{
   height:100%;overflow-y:auto;overscroll-behavior:contain;padding:25px 17px 35px;
   background:
@@ -136,7 +134,6 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
 .prediction-value{font-family:Manrope,sans-serif;font-size:27px;font-weight:800;color:var(--neon);text-align:left;text-transform:uppercase;letter-spacing:.4px}
 .prediction-card:nth-of-type(odd){border-left:3px solid var(--neon)}
 
-/* Small screens */
 @media(max-width:360px){
   header{padding:0 12px}.brand-mark{width:34px;height:34px}
   header h1{font-size:13px}.brand-sub{font-size:8px}
@@ -158,6 +155,25 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
   .app-shell{border-left:1px solid rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.04)}
   nav button{max-width:150px}
 }
+
+/* App installation button */
+#install-app{
+  display:none;
+  position:fixed;
+  right:16px;
+  bottom:calc(var(--nav-h) + 16px);
+  z-index:5000;
+  padding:12px 18px;
+  border:1px solid rgba(0,229,138,.35);
+  border-radius:30px;
+  background:linear-gradient(135deg,#75ffc0,#00e58a);
+  color:#04130b;
+  font-weight:800;
+  font-size:13px;
+  box-shadow:0 5px 22px rgba(0,229,138,.25);
+  cursor:pointer;
+}
+#install-app:active{transform:scale(.96)}
 </style>
 </head>
 
@@ -193,9 +209,10 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
   </nav>
 </div>
 
+<button id="install-app">↓ Install App</button>
+
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
-/* Existing market-widget logic retained */
 const container = document.getElementById('content-area');
 
 function renderScript(src, config) {
@@ -278,6 +295,7 @@ function loadWidget(type, btn) {
 
 function runHeatmap(market, btnId) {
   const display = document.getElementById('map-render');
+  if (!display) return;
   display.innerHTML = "";
   document.querySelectorAll('.map-tabs button').forEach(b => b.classList.remove('active-sub'));
   document.getElementById(btnId).classList.add('active-sub');
@@ -298,9 +316,36 @@ function runHeatmap(market, btnId) {
 }
 
 window.onload = () => loadWidget('crypto', document.querySelector('#bottom-nav button'));
+
+/* PWA installation */
+let deferredInstallPrompt = null;
+const installButton = document.getElementById('install-app');
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  installButton.style.display = 'block';
+});
+
+installButton.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) return;
+
+  deferredInstallPrompt.prompt();
+  const choice = await deferredInstallPrompt.userChoice;
+
+  if (choice.outcome === 'accepted') {
+    installButton.style.display = 'none';
+  }
+
+  deferredInstallPrompt = null;
+});
+
+window.addEventListener('appinstalled', () => {
+  installButton.style.display = 'none';
+  deferredInstallPrompt = null;
+});
 </script>
 
-<!-- Existing PWA service-worker registration retained -->
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
