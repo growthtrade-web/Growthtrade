@@ -21,37 +21,145 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '20'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Install Bubblewrap
-        run: npm install -g @bubblewrap/cli
-
-      - name: Generate Android project
+      - name: Install Android SDK packages
         run: |
-          mkdir -p android-project
-          bubblewrap init \
-            --manifest https://growthtrade-web.github.io/Growthtrade/manifest.json \
-            --directory android-project \
-            --packageId com.growthtrade.community \
-            --appName "Growth Trade" \
-            --launcherName "Growth Trade" \
-            --startUrl "https://growthtrade-web.github.io/Growthtrade/" \
-            --themeColor "#080b0a" \
-            --backgroundColor "#080b0a" \
-            --display standalone \
-            --orientation portrait \
-            --skipPwaValidation
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Create Android project
+        run: |
+          mkdir -p app/src/main/java/com/growthtrade/community
+
+          cat > settings.gradle <<'EOF'
+          pluginManagement {
+              repositories {
+                  google()
+                  mavenCentral()
+                  gradlePluginPortal()
+              }
+          }
+          dependencyResolutionManagement {
+              repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+              repositories {
+                  google()
+                  mavenCentral()
+              }
+          }
+          rootProject.name = "GrowthTrade"
+          include ':app'
+          EOF
+
+          cat > build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application' version '8.7.3' apply false
+              id 'org.jetbrains.kotlin.android' version '2.0.21' apply false
+          }
+          EOF
+
+          cat > app/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application'
+              id 'org.jetbrains.kotlin.android'
+          }
+
+          android {
+              namespace 'com.growthtrade.community'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId 'com.growthtrade.community'
+                  minSdk 23
+                  targetSdk 35
+                  versionCode 1
+                  versionName '1.0'
+              }
+          }
+          EOF
+
+          cat > app/src/main/AndroidManifest.xml <<'EOF'
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET"/>
+              <application
+                  android:label="Growth Trade"
+                  android:theme="@android:style/Theme.Material.Light.NoActionBar"
+                  android:usesCleartextTraffic="false">
+                  <activity
+                      android:name=".MainActivity"
+                      android:exported="true"
+                      android:configChanges="orientation|screenSize|keyboardHidden">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN"/>
+                          <category android:name="android.intent.category.LAUNCHER"/>
+                      </intent-filter>
+                  </activity>
+              </application>
+          </manifest>
+          EOF
+
+          cat > app/src/main/java/com/growthtrade/community/MainActivity.kt <<'EOF'
+          package com.growthtrade.community
+
+          import android.app.Activity
+          import android.os.Bundle
+          import android.graphics.Color
+          import android.webkit.WebView
+          import android.webkit.WebViewClient
+          import android.webkit.WebChromeClient
+          import android.webkit.WebSettings
+
+          class MainActivity : Activity() {
+              private lateinit var webView: WebView
+
+              override fun onCreate(savedInstanceState: Bundle?) {
+                  super.onCreate(savedInstanceState)
+
+                  window.statusBarColor = Color.rgb(8, 11, 10)
+                  window.navigationBarColor = Color.rgb(8, 11, 10)
+
+                  webView = WebView(this)
+                  webView.setBackgroundColor(Color.rgb(8, 11, 10))
+
+                  webView.settings.javaScriptEnabled = true
+                  webView.settings.domStorageEnabled = true
+                  webView.settings.loadWithOverviewMode = true
+                  webView.settings.useWideViewPort = true
+                  webView.settings.mixedContentMode =
+                      WebSettings.MIXED_CONTENT_NEVER_ALLOW
+
+                  webView.webViewClient = WebViewClient()
+                  webView.webChromeClient = WebChromeClient()
+
+                  setContentView(webView)
+
+                  webView.loadUrl(
+                      "https://growthtrade-web.github.io/Growthtrade/"
+                  )
+              }
+
+              @Deprecated("Deprecated in Android")
+              override fun onBackPressed() {
+                  if (webView.canGoBack()) {
+                      webView.goBack()
+                  } else {
+                      super.onBackPressed()
+                  }
+              }
+          }
+          EOF
 
       - name: Build APK
-        working-directory: android-project
-        run: bubblewrap build --skipSigning
+        run: gradle assembleDebug
 
-      - name: Upload APK
+      - name: Upload Growth Trade APK
         uses: actions/upload-artifact@v4
         with:
           name: Growth-Trade-APK
-          path: android-project/*.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
