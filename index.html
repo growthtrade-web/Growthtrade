@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#080b0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Growth Trade">
-<link rel="apple-touch-icon" href="/Growthtrade/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/Growthtrade/icon-192.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,134 +30,412 @@
   --nav-h:76px;
   --radius:18px;
 }
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;width:100%;background:var(--bg);color:var(--text);overflow:hidden;font-family:"DM Sans",Arial,sans-serif;overscroll-behavior-y:contain}
-body{
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body {
+  height:100%;
+  width:100%;
+  background:var(--bg);
+  color:var(--text);
+  overflow:hidden;
+  font-family:"DM Sans",Arial,sans-serif;
+  overscroll-behavior-y:contain;
+}
+
+body {
   background:
     radial-gradient(ellipse at 50% -18%,rgba(0,229,138,.13),transparent 43%),
     linear-gradient(180deg,#0a100d 0%,#080b0a 45%,#080b0a 100%);
 }
-button{font:inherit}
-.app-shell{display:flex;flex-direction:column;height:100dvh;max-width:1600px;margin:auto;position:relative;isolation:isolate}
-header{
-  height:68px;min-height:68px;display:flex;align-items:center;justify-content:space-between;
-  padding:0 18px;border-bottom:1px solid var(--line);
-  background:rgba(8,11,10,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  z-index:100;position:relative;
-}
-.brand{display:flex;align-items:center;gap:11px;min-width:0}
-.brand-mark{
-  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;
-  color:#06140d;background:linear-gradient(145deg,#75ffc0,var(--neon) 58%,#00a968);
-  box-shadow:0 5px 22px rgba(0,229,138,.18);font-size:20px;font-weight:900;
-}
-.brand-copy{min-width:0}
-header h1{font-family:Manrope,sans-serif;font-size:15px;line-height:1.15;font-weight:800;letter-spacing:1.25px;color:#f7faf8;white-space:nowrap}
-.brand-sub{font-size:9px;letter-spacing:2px;color:#8b9b92;text-transform:uppercase;margin-top:4px;font-weight:700}
-.header-right{display:flex;align-items:center;gap:8px}
-.market-status{
-  display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(0,229,138,.2);
-  background:rgba(0,229,138,.07);border-radius:30px;color:#b8f5d8;font-size:10px;font-weight:700;letter-spacing:.4px;white-space:nowrap
-}
-.status-dot{height:7px;width:7px;border-radius:50%;background:var(--neon);box-shadow:0 0 10px var(--neon)}
-.header-divider{height:26px;width:1px;background:var(--line)}
-.header-symbol{font-size:17px;color:#a7b4ad}
-main{flex:1;min-height:0;position:relative;overflow:hidden;background:transparent}
-#content-area{height:100%;width:100%;animation:fadeIn .28s ease;position:relative}
-@keyframes fadeIn{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 
-#content-area>iframe,#content-area iframe{max-width:100%}
-#content-area>div:not(.prediction-page):not(.map-tabs){min-height:100%}
-#content-area [id="tv_chart"]{height:100%!important;min-height:100%}
-#content-area .tradingview-widget-container{height:100%;width:100%}
-#content-area .tradingview-widget-container iframe{height:100%;width:100%}
+button {font:inherit}
 
-nav{
-  min-height:var(--nav-h);height:var(--nav-h);display:flex;align-items:stretch;justify-content:space-around;
-  background:rgba(13,18,15,.96);border-top:1px solid rgba(255,255,255,.09);
-  padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));overflow-x:auto;overflow-y:hidden;
-  scrollbar-width:none;z-index:100;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)
+.app-shell {
+  display:flex;
+  flex-direction:column;
+  height:100dvh;
+  max-width:1600px;
+  margin:auto;
+  position:relative;
+  isolation:isolate;
 }
-nav::-webkit-scrollbar{display:none}
-nav button{
-  flex:1;min-width:49px;max-width:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  background:transparent;border:0;border-radius:12px;color:#758179;font-size:9px;font-weight:700;
-  letter-spacing:.45px;text-transform:uppercase;cursor:pointer;transition:color .2s,background .2s;position:relative
-}
-nav button::before{font-size:17px;line-height:19px;filter:grayscale(1);opacity:.75}
-nav button:nth-child(1)::before{content:"◈"}
-nav button:nth-child(2)::before{content:"▥"}
-nav button:nth-child(3)::before{content:"◎"}
-nav button:nth-child(4)::before{content:"⌁"}
-nav button:nth-child(5)::before{content:"⌗"}
-nav button:nth-child(6)::before{content:"▦"}
-nav button:nth-child(7)::before{content:"▧"}
-nav button.active{color:var(--neon);background:linear-gradient(180deg,rgba(0,229,138,.12),rgba(0,229,138,.035))}
-nav button.active::before{filter:none;opacity:1;text-shadow:0 0 12px rgba(0,229,138,.5)}
-nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27%;height:2px;border-radius:0 0 5px 5px;background:var(--neon);box-shadow:0 0 12px rgba(0,229,138,.65)}
 
-.map-tabs{
-  position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px;
-  background:rgba(13,18,15,.94);padding:5px;border-radius:30px;border:1px solid var(--line);
-  z-index:2000;box-shadow:0 8px 28px rgba(0,0,0,.35);backdrop-filter:blur(12px)
+header {
+  height:68px;
+  min-height:68px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  border-bottom:1px solid var(--line);
+  background:rgba(8,11,10,.88);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  z-index:100;
+  position:relative;
 }
-.map-tabs button{background:transparent;border:0;color:#a0aca5;padding:8px 15px;border-radius:22px;font-size:11px;font-weight:700}
-.map-tabs button.active-sub{background:var(--neon);color:#04130b;box-shadow:0 3px 12px rgba(0,229,138,.22)}
 
-.prediction-page{
-  height:100%;overflow-y:auto;overscroll-behavior:contain;padding:25px 17px 35px;
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  min-width:0;
+}
+
+.brand-mark {
+  width:38px;
+  height:38px;
+  border-radius:12px;
+  display:grid;
+  place-items:center;
+  flex:none;
+  color:#06140d;
+  background:linear-gradient(145deg,#75ffc0,var(--neon) 58%,#00a968);
+  box-shadow:0 5px 22px rgba(0,229,138,.18);
+  font-size:20px;
+  font-weight:900;
+}
+
+.brand-copy {min-width:0}
+
+header h1 {
+  font-family:Manrope,sans-serif;
+  font-size:15px;
+  line-height:1.15;
+  font-weight:800;
+  letter-spacing:1.25px;
+  color:#f7faf8;
+  white-space:nowrap;
+}
+
+.brand-sub {
+  font-size:9px;
+  letter-spacing:2px;
+  color:#8b9b92;
+  text-transform:uppercase;
+  margin-top:4px;
+  font-weight:700;
+}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.market-status {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:8px 10px;
+  border:1px solid rgba(0,229,138,.2);
+  background:rgba(0,229,138,.07);
+  border-radius:30px;
+  color:#b8f5d8;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.4px;
+  white-space:nowrap;
+}
+
+.status-dot {
+  height:7px;
+  width:7px;
+  border-radius:50%;
+  background:var(--neon);
+  box-shadow:0 0 10px var(--neon);
+}
+
+.header-divider {
+  height:26px;
+  width:1px;
+  background:var(--line);
+}
+
+.header-symbol {
+  font-size:17px;
+  color:#a7b4ad;
+}
+
+main {
+  flex:1;
+  min-height:0;
+  position:relative;
+  overflow:hidden;
+  background:transparent;
+}
+
+#content-area {
+  height:100%;
+  width:100%;
+  animation:fadeIn .28s ease;
+  position:relative;
+}
+
+@keyframes fadeIn {
+  from {opacity:.45;transform:translateY(3px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+#content-area>iframe,
+#content-area iframe {
+  max-width:100%;
+}
+
+#content-area>div:not(.prediction-page):not(.map-tabs) {
+  min-height:100%;
+}
+
+#content-area [id="tv_chart"] {
+  height:100%!important;
+  min-height:100%;
+}
+
+#content-area .tradingview-widget-container {
+  height:100%;
+  width:100%;
+}
+
+#content-area .tradingview-widget-container iframe {
+  height:100%;
+  width:100%;
+}
+
+nav {
+  min-height:var(--nav-h);
+  height:var(--nav-h);
+  display:flex;
+  align-items:stretch;
+  justify-content:space-around;
+  background:rgba(13,18,15,.96);
+  border-top:1px solid rgba(255,255,255,.09);
+  padding:7px 5px calc(7px + env(safe-area-inset-bottom,0px));
+  overflow-x:auto;
+  overflow-y:hidden;
+  scrollbar-width:none;
+  z-index:100;
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+}
+
+nav::-webkit-scrollbar {display:none}
+
+nav button {
+  flex:1;
+  min-width:49px;
+  max-width:120px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  background:transparent;
+  border:0;
+  border-radius:12px;
+  color:#758179;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.45px;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:color .2s,background .2s;
+  position:relative;
+}
+
+nav button::before {
+  font-size:17px;
+  line-height:19px;
+  filter:grayscale(1);
+  opacity:.75;
+}
+
+nav button:nth-child(1)::before {content:"◈"}
+nav button:nth-child(2)::before {content:"▥"}
+nav button:nth-child(3)::before {content:"◎"}
+nav button:nth-child(4)::before {content:"⌁"}
+nav button:nth-child(5)::before {content:"⌗"}
+nav button:nth-child(6)::before {content:"▦"}
+nav button:nth-child(7)::before {content:"▧"}
+
+nav button.active {
+  color:var(--neon);
+  background:linear-gradient(180deg,rgba(0,229,138,.12),rgba(0,229,138,.035));
+}
+
+nav button.active::before {
+  filter:none;
+  opacity:1;
+  text-shadow:0 0 12px rgba(0,229,138,.5);
+}
+
+nav button.active::after {
+  content:"";
+  position:absolute;
+  top:-7px;
+  left:27%;
+  right:27%;
+  height:2px;
+  border-radius:0 0 5px 5px;
+  background:var(--neon);
+  box-shadow:0 0 12px rgba(0,229,138,.65);
+}
+
+.map-tabs {
+  position:absolute;
+  top:14px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  gap:5px;
+  background:rgba(13,18,15,.94);
+  padding:5px;
+  border-radius:30px;
+  border:1px solid var(--line);
+  z-index:2000;
+  box-shadow:0 8px 28px rgba(0,0,0,.35);
+  backdrop-filter:blur(12px);
+}
+
+.map-tabs button {
+  background:transparent;
+  border:0;
+  color:#a0aca5;
+  padding:8px 15px;
+  border-radius:22px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.map-tabs button.active-sub {
+  background:var(--neon);
+  color:#04130b;
+  box-shadow:0 3px 12px rgba(0,229,138,.22);
+}
+
+.prediction-page {
+  height:100%;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  padding:25px 17px 35px;
   background:
     radial-gradient(ellipse at 50% 0%,rgba(0,229,138,.10),transparent 45%),
     linear-gradient(180deg,#0b100d 0%,#080b0a 100%);
 }
-.prediction-page::-webkit-scrollbar{width:4px}
-.prediction-page::-webkit-scrollbar-thumb{background:#29352e;border-radius:5px}
-.prediction-title{
-  text-align:center;color:#f3f8f5;font-family:Manrope,sans-serif;font-size:23px;font-weight:800;
-  letter-spacing:-.6px;margin:7px 0 8px;text-shadow:none
+
+.prediction-page::-webkit-scrollbar {width:4px}
+.prediction-page::-webkit-scrollbar-thumb {
+  background:#29352e;
+  border-radius:5px;
 }
-.prediction-date{
-  width:max-content;margin:0 auto 28px;padding:8px 13px;border:1px solid var(--line);
-  border-radius:30px;background:rgba(255,255,255,.035);color:#9eaaa3;font-size:11px;font-weight:600
+
+.prediction-title {
+  text-align:center;
+  color:#f3f8f5;
+  font-family:Manrope,sans-serif;
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:-.6px;
+  margin:7px 0 8px;
+  text-shadow:none;
 }
-.prediction-card{
-  position:relative;overflow:hidden;border:1px solid rgba(0,229,138,.19);border-radius:19px;
-  padding:22px 20px;margin-bottom:14px;min-height:128px;
+
+.prediction-date {
+  width:max-content;
+  margin:0 auto 28px;
+  padding:8px 13px;
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:rgba(255,255,255,.035);
+  color:#9eaaa3;
+  font-size:11px;
+  font-weight:600;
+}
+
+.prediction-card {
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(0,229,138,.19);
+  border-radius:19px;
+  padding:22px 20px;
+  margin-bottom:14px;
+  min-height:128px;
   background:linear-gradient(120deg,rgba(18,29,23,.98),rgba(12,18,15,.98));
-  box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035)
-}
-.prediction-card::after{
-  content:"";position:absolute;width:150px;height:150px;right:-42px;top:-35px;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,229,138,.12),transparent 68%);pointer-events:none
-}
-.prediction-card h2{font-family:Manrope,sans-serif;font-size:12px;letter-spacing:2px;margin-bottom:9px;color:#9aa89f;font-weight:800}
-.prediction-value{font-family:Manrope,sans-serif;font-size:27px;font-weight:800;color:var(--neon);text-align:left;text-transform:uppercase;letter-spacing:.4px}
-.prediction-card:nth-of-type(odd){border-left:3px solid var(--neon)}
-
-@media(max-width:360px){
-  header{padding:0 12px}.brand-mark{width:34px;height:34px}
-  header h1{font-size:13px}.brand-sub{font-size:8px}
-  .market-status{font-size:9px;padding:7px 8px}
-  nav{padding-left:2px;padding-right:2px}
-  nav button{min-width:44px;font-size:8px}
-  .prediction-page{padding-left:13px;padding-right:13px}
-}
-@media(min-width:700px){
-  header{padding:0 30px;height:76px;min-height:76px}
-  header h1{font-size:17px}
-  .prediction-page{padding:38px 8%;max-width:1050px;margin:auto}
-  .prediction-card{padding:26px 28px;min-height:145px}
-  .prediction-title{font-size:28px}
-  nav button{font-size:10px}
-}
-@media(min-width:1100px){
-  :root{--nav-h:82px}
-  .app-shell{border-left:1px solid rgba(255,255,255,.04);border-right:1px solid rgba(255,255,255,.04)}
-  nav button{max-width:150px}
+  box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.035);
 }
 
-/* App installation button */
-#install-app{
+.prediction-card::after {
+  content:"";
+  position:absolute;
+  width:150px;
+  height:150px;
+  right:-42px;
+  top:-35px;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(0,229,138,.12),transparent 68%);
+  pointer-events:none;
+}
+
+.prediction-card h2 {
+  font-family:Manrope,sans-serif;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:9px;
+  color:#9aa89f;
+  font-weight:800;
+}
+
+.prediction-value {
+  font-family:Manrope,sans-serif;
+  font-size:27px;
+  font-weight:800;
+  color:var(--neon);
+  text-align:left;
+  text-transform:uppercase;
+  letter-spacing:.4px;
+}
+
+.prediction-card:nth-of-type(odd) {
+  border-left:3px solid var(--neon);
+}
+
+@media(max-width:360px) {
+  header {padding:0 12px}
+  .brand-mark {width:34px;height:34px}
+  header h1 {font-size:13px}
+  .brand-sub {font-size:8px}
+  .market-status {font-size:9px;padding:7px 8px}
+  nav {padding-left:2px;padding-right:2px}
+  nav button {min-width:44px;font-size:8px}
+  .prediction-page {padding-left:13px;padding-right:13px}
+}
+
+@media(min-width:700px) {
+  header {padding:0 30px;height:76px;min-height:76px}
+  header h1 {font-size:17px}
+  .prediction-page {padding:38px 8%;max-width:1050px;margin:auto}
+  .prediction-card {padding:26px 28px;min-height:145px}
+  .prediction-title {font-size:28px}
+  nav button {font-size:10px}
+}
+
+@media(min-width:1100px) {
+  :root {--nav-h:82px}
+  .app-shell {
+    border-left:1px solid rgba(255,255,255,.04);
+    border-right:1px solid rgba(255,255,255,.04);
+  }
+  nav button {max-width:150px}
+}
+
+/* APK Download Button - Original Design Preserved */
+
+#install-app {
   display:block;
   position:fixed;
   right:16px;
@@ -173,53 +451,17 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
   box-shadow:0 5px 22px rgba(0,229,138,.25);
   cursor:pointer;
 }
-#install-app:active{transform:scale(.96)}
 
-#install-help{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:6000;
-  background:rgba(0,0,0,.75);
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-}
-.install-help-card{
-  width:100%;
-  max-width:360px;
-  background:#101813;
-  border:1px solid rgba(0,229,138,.3);
-  border-radius:18px;
-  padding:23px;
-  color:#f4f8f5;
-  box-shadow:0 10px 40px rgba(0,0,0,.5);
-}
-.install-help-card h2{
-  color:#00e58a;
-  font-size:19px;
-  margin-bottom:12px;
-}
-.install-help-card p{
-  color:#c0cbc4;
-  font-size:14px;
-  line-height:1.7;
-  margin-bottom:15px;
-}
-.install-help-card button{
-  width:100%;
-  border:0;
-  border-radius:10px;
-  padding:12px;
-  background:#00e58a;
-  color:#04130b;
-  font-weight:800;
+#install-app:active {
+  transform:scale(.96);
 }
 </style>
 </head>
 
 <body>
+
 <div class="app-shell">
+
   <header>
     <div class="brand">
       <div class="brand-mark">G</div>
@@ -228,8 +470,12 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
         <div class="brand-sub">Community · Market Insights</div>
       </div>
     </div>
+
     <div class="header-right">
-      <div class="market-status"><span class="status-dot"></span> MARKET WATCH</div>
+      <div class="market-status">
+        <span class="status-dot"></span>
+        MARKET WATCH
+      </div>
       <div class="header-divider"></div>
       <div class="header-symbol">↗</div>
     </div>
@@ -248,184 +494,263 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
     <button onclick="loadWidget('events', this)">Events</button>
     <button onclick="loadWidget('heatmap', this)">Map</button>
   </nav>
+
 </div>
 
-<button id="install-app" type="button">↓ Install App</button>
-
-<div id="install-help">
-  <div class="install-help-card">
-    <h2>Install Growth Trade</h2>
-    <p id="install-help-text">
-      Chrome ke top-right 3 dots (⋮) par tap karo.
-      Phir "Install app" ya "Add to Home screen" select karo.
-      Screen par aane wale instructions follow karo.
-    </p>
-    <button id="close-install-help" type="button">GOT IT</button>
-  </div>
-</div>
+<button id="install-app" type="button">↓ Download App</button>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
+
 <script>
 const container = document.getElementById('content-area');
 
 function renderScript(src, config) {
   container.innerHTML = "";
+
   const script = document.createElement('script');
   script.src = src;
   script.async = true;
   script.type = "text/javascript";
   script.innerHTML = JSON.stringify(config);
+
   container.appendChild(script);
 }
 
 function loadWidget(type, btn) {
-  document.querySelectorAll('#bottom-nav button').forEach(b => b.classList.remove('active'));
+
+  document.querySelectorAll('#bottom-nav button')
+    .forEach(b => b.classList.remove('active'));
+
   btn.classList.add('active');
 
   if (type === 'crypto') {
-    renderScript("https://s3.tradingview.com/external-embedding/embed-widget-screener.js", {
-      "width":"100%","height":"100%","screener_type":"crypto_mkt","colorTheme":"dark","locale":"en"
-    });
+
+    renderScript(
+      "https://s3.tradingview.com/external-embedding/embed-widget-screener.js",
+      {
+        "width":"100%",
+        "height":"100%",
+        "screener_type":"crypto_mkt",
+        "colorTheme":"dark",
+        "locale":"en"
+      }
+    );
+
   }
+
   else if (type === 'india_stocks') {
-    renderScript("https://s3.tradingview.com/external-embedding/embed-widget-screener.js", {
-      "width":"100%","height":"100%","screener_type":"stock","market":"india","colorTheme":"dark","locale":"en"
-    });
+
+    renderScript(
+      "https://s3.tradingview.com/external-embedding/embed-widget-screener.js",
+      {
+        "width":"100%",
+        "height":"100%",
+        "screener_type":"stock",
+        "market":"india",
+        "colorTheme":"dark",
+        "locale":"en"
+      }
+    );
+
   }
+
   else if (type === 'market_stats') {
-    renderScript("https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js", {
-      "colorTheme":"dark","showChart":true,"locale":"en","width":"100%","height":"100%","showSymbolLogo":true,
-      "tabs":[{"title":"Global Live Indices","symbols":[
-        {"s":"INDEX:HSI","d":"Hang Seng (HK)"},
-        {"s":"INDEX:STI","d":"Straits Times (SG)"},
-        {"s":"FOREXCOM:SPX500","d":"S&P 500 (US)"},
-        {"s":"FOREXCOM:NSXUSD","d":"Nasdaq 100 (US)"},
-        {"s":"FOREXCOM:DJI","d":"Dow Jones (US)"},
-        {"s":"TSX:TSX","d":"TSX (Canada)"},
-        {"s":"INDEX:DAX","d":"DAX 40 (Germany)"},
-        {"s":"INDEX:CAC40","d":"CAC 40 (France)"},
-        {"s":"INDEX:FTSEMIB","d":"FTSE MIB (Italy)"},
-        {"s":"INDEX:SMI","d":"SMI (Switzerland)"}
-      ]}]
-    });
+
+    renderScript(
+      "https://s3.tradingview.com/external-embedding/embed-widget-market-overview.js",
+      {
+        "colorTheme":"dark",
+        "showChart":true,
+        "locale":"en",
+        "width":"100%",
+        "height":"100%",
+        "showSymbolLogo":true,
+        "tabs":[{
+          "title":"Global Live Indices",
+          "symbols":[
+            {"s":"INDEX:HSI","d":"Hang Seng (HK)"},
+            {"s":"INDEX:STI","d":"Straits Times (SG)"},
+            {"s":"FOREXCOM:SPX500","d":"S&P 500 (US)"},
+            {"s":"FOREXCOM:NSXUSD","d":"Nasdaq 100 (US)"},
+            {"s":"FOREXCOM:DJI","d":"Dow Jones (US)"},
+            {"s":"TSX:TSX","d":"TSX (Canada)"},
+            {"s":"INDEX:DAX","d":"DAX 40 (Germany)"},
+            {"s":"INDEX:CAC40","d":"CAC 40 (France)"},
+            {"s":"INDEX:FTSEMIB","d":"FTSE MIB (Italy)"},
+            {"s":"INDEX:SMI","d":"SMI (Switzerland)"}
+          ]
+        }]
+      }
+    );
+
   }
+
   else if (type === 'prediction') {
+
     container.innerHTML = `
       <div class="prediction-page">
         <div class="prediction-title">Market Prediction</div>
         <div class="prediction-date">📅 10 Sep 2026</div>
-        <div class="prediction-card"><h2>NIFTY</h2><div class="prediction-value">CALL</div></div>
-        <div class="prediction-card"><h2>SENSEX</h2><div class="prediction-value">CALL</div></div>
-      </div>`;
+
+        <div class="prediction-card">
+          <h2>NIFTY</h2>
+          <div class="prediction-value">CALL</div>
+        </div>
+
+        <div class="prediction-card">
+          <h2>SENSEX</h2>
+          <div class="prediction-value">CALL</div>
+        </div>
+      </div>
+    `;
+
   }
+
   else if (type === 'charts') {
-    container.innerHTML = '<div id="tv_chart" style="height:100%;"></div>';
+
+    container.innerHTML =
+      '<div id="tv_chart" style="height:100%;"></div>';
+
     new TradingView.widget({
-      "autosize":true,"symbol":"BINANCE:BTCUSDT","interval":"1D","theme":"dark",
-      "container_id":"tv_chart","allow_symbol_change":true
+      "autosize":true,
+      "symbol":"BINANCE:BTCUSDT",
+      "interval":"1D",
+      "theme":"dark",
+      "container_id":"tv_chart",
+      "allow_symbol_change":true
     });
+
   }
+
   else if (type === 'events') {
-    renderScript("https://s3.tradingview.com/external-embedding/embed-widget-events.js", {
-      "width":"100%","height":"100%","colorTheme":"dark","locale":"en"
-    });
+
+    renderScript(
+      "https://s3.tradingview.com/external-embedding/embed-widget-events.js",
+      {
+        "width":"100%",
+        "height":"100%",
+        "colorTheme":"dark",
+        "locale":"en"
+      }
+    );
+
   }
+
   else if (type === 'heatmap') {
+
     container.innerHTML = "";
+
     const navDiv = document.createElement('div');
     navDiv.className = "map-tabs";
+
     navDiv.innerHTML = `
-      <button id="m1" class="active-sub" onclick="runHeatmap('crypto', 'm1')">Crypto</button>
-      <button id="m3" onclick="runHeatmap('us', 'm3')">US Stocks</button>`;
+      <button id="m1" class="active-sub"
+        onclick="runHeatmap('crypto', 'm1')">Crypto</button>
+
+      <button id="m3"
+        onclick="runHeatmap('us', 'm3')">US Stocks</button>
+    `;
+
     container.appendChild(navDiv);
+
     const mapDisplay = document.createElement('div');
     mapDisplay.id = "map-render";
     mapDisplay.style.height = "100%";
+
     container.appendChild(mapDisplay);
+
     runHeatmap('crypto', 'm1');
+
   }
 }
 
 function runHeatmap(market, btnId) {
+
   const display = document.getElementById('map-render');
+
   if (!display) return;
+
   display.innerHTML = "";
-  document.querySelectorAll('.map-tabs button').forEach(b => b.classList.remove('active-sub'));
+
+  document.querySelectorAll('.map-tabs button')
+    .forEach(b => b.classList.remove('active-sub'));
+
   document.getElementById(btnId).classList.add('active-sub');
 
   let scriptUrl, config;
+
   if (market === 'crypto') {
-    scriptUrl = "https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js";
-    config = {"width":"100%","height":"100%","colorTheme":"dark","locale":"en"};
+
+    scriptUrl =
+      "https://s3.tradingview.com/external-embedding/embed-widget-crypto-coins-heatmap.js";
+
+    config = {
+      "width":"100%",
+      "height":"100%",
+      "colorTheme":"dark",
+      "locale":"en"
+    };
+
   } else {
-    scriptUrl = "https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js";
-    config = {"width":"100%","height":"100%","colorTheme":"dark","locale":"en","dataSource":"SPX500","grouping":"sector"};
+
+    scriptUrl =
+      "https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js";
+
+    config = {
+      "width":"100%",
+      "height":"100%",
+      "colorTheme":"dark",
+      "locale":"en",
+      "dataSource":"SPX500",
+      "grouping":"sector"
+    };
+
   }
+
   const script = document.createElement('script');
+
   script.src = scriptUrl + "?v=" + new Date().getTime();
   script.async = true;
   script.innerHTML = JSON.stringify(config);
+
   display.appendChild(script);
 }
 
-window.onload = () => loadWidget('crypto', document.querySelector('#bottom-nav button'));
+window.onload = () => {
+  loadWidget('crypto', document.querySelector('#bottom-nav button'));
+};
 
-/* PWA installation */
-let deferredInstallPrompt = null;
+/* APK DOWNLOAD */
+
 const installButton = document.getElementById('install-app');
-const installHelp = document.getElementById('install-help');
-const closeInstallHelp = document.getElementById('close-install-help');
 
-window.addEventListener('beforeinstallprompt', (event) => {
-  event.preventDefault();
-  deferredInstallPrompt = event;
+const APK_DOWNLOAD_URL =
+  "https://github.com/growthtrade-web/Growthtrade/releases/download/V-1.0.0/app-debug.apk";
+
+installButton.addEventListener('click', () => {
+  window.location.href = APK_DOWNLOAD_URL;
 });
 
-installButton.addEventListener('click', async () => {
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice;
+/* SERVICE WORKER */
 
-    if (choice.outcome === 'accepted') {
-      installButton.style.display = 'none';
-    }
-
-    deferredInstallPrompt = null;
-  } else {
-    installHelp.style.display = 'flex';
-  }
-});
-
-closeInstallHelp.addEventListener('click', () => {
-  installHelp.style.display = 'none';
-});
-
-installHelp.addEventListener('click', (event) => {
-  if (event.target === installHelp) {
-    installHelp.style.display = 'none';
-  }
-});
-
-window.addEventListener('appinstalled', () => {
-  installButton.style.display = 'none';
-  deferredInstallPrompt = null;
-});
-
-/* Detect an already installed app */
-if (window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true) {
-  installButton.style.display = 'none';
-}
-</script>
-
-<script>
 if ("serviceWorker" in navigator) {
+
   window.addEventListener("load", () => {
+
     navigator.serviceWorker.register("/Growthtrade/service-worker.js")
-      .then(registration => console.log("Growth Trade App Ready:", registration.scope))
-      .catch(error => console.log("Service Worker Error:", error));
+
+      .then(registration =>
+        console.log("Growth Trade App Ready:", registration.scope)
+      )
+
+      .catch(error =>
+        console.log("Service Worker Error:", error)
+      );
+
   });
+
 }
 </script>
+
 </body>
 </html>
