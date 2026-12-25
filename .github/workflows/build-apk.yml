@@ -21,11 +21,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK packages
         run: |
+          echo "Android SDK: $ANDROID_HOME"
+          yes | sdkmanager --licenses
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Setup Gradle
@@ -125,7 +124,6 @@ jobs:
 
                   webView = WebView(this)
                   webView.setBackgroundColor(Color.rgb(8, 11, 10))
-
                   webView.settings.javaScriptEnabled = true
                   webView.settings.domStorageEnabled = true
                   webView.settings.loadWithOverviewMode = true
@@ -137,7 +135,6 @@ jobs:
                   webView.webChromeClient = WebChromeClient()
 
                   setContentView(webView)
-
                   webView.loadUrl(
                       "https://growthtrade-web.github.io/Growthtrade/"
                   )
