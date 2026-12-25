@@ -21,11 +21,31 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Install Android Command Line Tools
+        run: |
+          export SDK_ROOT="$RUNNER_TEMP/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          cd "$RUNNER_TEMP"
+
+          curl -fL -o commandlinetools.zip \
+            https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+
+          unzip -q commandlinetools.zip
+          mv cmdline-tools "$SDK_ROOT/cmdline-tools/latest"
+
+          echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
+          echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
+
       - name: Install Android SDK packages
         run: |
-          echo "Android SDK: $ANDROID_HOME"
-          yes | sdkmanager --licenses
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+          yes | sdkmanager --sdk_root="$ANDROID_HOME" --licenses || true
+
+          sdkmanager --sdk_root="$ANDROID_HOME" \
+            "platform-tools" \
+            "platforms;android-35" \
+            "build-tools;35.0.0"
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -44,6 +64,7 @@ jobs:
                   gradlePluginPortal()
               }
           }
+
           dependencyResolutionManagement {
               repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
               repositories {
@@ -51,6 +72,7 @@ jobs:
                   mavenCentral()
               }
           }
+
           rootProject.name = "GrowthTrade"
           include ':app'
           EOF
@@ -58,14 +80,12 @@ jobs:
           cat > build.gradle <<'EOF'
           plugins {
               id 'com.android.application' version '8.7.3' apply false
-              id 'org.jetbrains.kotlin.android' version '2.0.21' apply false
           }
           EOF
 
           cat > app/build.gradle <<'EOF'
           plugins {
               id 'com.android.application'
-              id 'org.jetbrains.kotlin.android'
           }
 
           android {
@@ -85,76 +105,86 @@ jobs:
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET"/>
+
               <application
                   android:label="Growth Trade"
                   android:theme="@android:style/Theme.Material.Light.NoActionBar"
                   android:usesCleartextTraffic="false">
+
                   <activity
                       android:name=".MainActivity"
                       android:exported="true"
                       android:configChanges="orientation|screenSize|keyboardHidden">
+
                       <intent-filter>
                           <action android:name="android.intent.action.MAIN"/>
                           <category android:name="android.intent.category.LAUNCHER"/>
                       </intent-filter>
+
                   </activity>
               </application>
           </manifest>
           EOF
 
-          cat > app/src/main/java/com/growthtrade/community/MainActivity.kt <<'EOF'
-          package com.growthtrade.community
+          cat > app/src/main/java/com/growthtrade/community/MainActivity.java <<'EOF'
+          package com.growthtrade.community;
 
-          import android.app.Activity
-          import android.os.Bundle
-          import android.graphics.Color
-          import android.webkit.WebView
-          import android.webkit.WebViewClient
-          import android.webkit.WebChromeClient
-          import android.webkit.WebSettings
+          import android.app.Activity;
+          import android.os.Bundle;
+          import android.graphics.Color;
+          import android.webkit.WebView;
+          import android.webkit.WebViewClient;
+          import android.webkit.WebChromeClient;
+          import android.webkit.WebSettings;
 
-          class MainActivity : Activity() {
-              private lateinit var webView: WebView
+          public class MainActivity extends Activity {
 
-              override fun onCreate(savedInstanceState: Bundle?) {
-                  super.onCreate(savedInstanceState)
+              private WebView webView;
 
-                  window.statusBarColor = Color.rgb(8, 11, 10)
-                  window.navigationBarColor = Color.rgb(8, 11, 10)
+              @Override
+              protected void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
 
-                  webView = WebView(this)
-                  webView.setBackgroundColor(Color.rgb(8, 11, 10))
-                  webView.settings.javaScriptEnabled = true
-                  webView.settings.domStorageEnabled = true
-                  webView.settings.loadWithOverviewMode = true
-                  webView.settings.useWideViewPort = true
-                  webView.settings.mixedContentMode =
+                  getWindow().setStatusBarColor(Color.rgb(8,11,10));
+                  getWindow().setNavigationBarColor(Color.rgb(8,11,10));
+
+                  webView = new WebView(this);
+                  webView.setBackgroundColor(Color.rgb(8,11,10));
+
+                  WebSettings settings = webView.getSettings();
+                  settings.setJavaScriptEnabled(true);
+                  settings.setDomStorageEnabled(true);
+                  settings.setLoadWithOverviewMode(true);
+                  settings.setUseWideViewPort(true);
+                  settings.setMixedContentMode(
                       WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                  );
 
-                  webView.webViewClient = WebViewClient()
-                  webView.webChromeClient = WebChromeClient()
+                  webView.setWebViewClient(new WebViewClient());
+                  webView.setWebChromeClient(new WebChromeClient());
 
-                  setContentView(webView)
+                  setContentView(webView);
+
                   webView.loadUrl(
                       "https://growthtrade-web.github.io/Growthtrade/"
-                  )
+                  );
               }
 
-              @Deprecated("Deprecated in Android")
-              override fun onBackPressed() {
+              @Override
+              public void onBackPressed() {
                   if (webView.canGoBack()) {
-                      webView.goBack()
+                      webView.goBack();
                   } else {
-                      super.onBackPressed()
+                      super.onBackPressed();
                   }
               }
           }
           EOF
 
-      - name: Build APK
-        run: gradle assembleDebug
+      - name: Build Growth Trade APK
+        run: gradle --no-daemon assembleDebug
 
-      - name: Upload Growth Trade APK
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Growth-Trade-APK
