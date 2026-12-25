@@ -1,0 +1,57 @@
+
+name: Build Growth Trade APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Bubblewrap
+        run: npm install -g @bubblewrap/cli
+
+      - name: Generate Android project
+        run: |
+          mkdir -p android-project
+          bubblewrap init \
+            --manifest https://growthtrade-web.github.io/Growthtrade/manifest.json \
+            --directory android-project \
+            --packageId com.growthtrade.community \
+            --appName "Growth Trade" \
+            --launcherName "Growth Trade" \
+            --startUrl "https://growthtrade-web.github.io/Growthtrade/" \
+            --themeColor "#080b0a" \
+            --backgroundColor "#080b0a" \
+            --display standalone \
+            --orientation portrait \
+            --skipPwaValidation
+
+      - name: Build APK
+        working-directory: android-project
+        run: bubblewrap build --skipSigning
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Growth-Trade-APK
+          path: android-project/*.apk
+          if-no-files-found: error
