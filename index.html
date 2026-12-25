@@ -158,10 +158,10 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
 
 /* App installation button */
 #install-app{
-  display:none;
+  display:block;
   position:fixed;
   right:16px;
-  bottom:calc(var(--nav-h) + 16px);
+  bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom,0px));
   z-index:5000;
   padding:12px 18px;
   border:1px solid rgba(0,229,138,.35);
@@ -174,6 +174,47 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
   cursor:pointer;
 }
 #install-app:active{transform:scale(.96)}
+
+#install-help{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:6000;
+  background:rgba(0,0,0,.75);
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.install-help-card{
+  width:100%;
+  max-width:360px;
+  background:#101813;
+  border:1px solid rgba(0,229,138,.3);
+  border-radius:18px;
+  padding:23px;
+  color:#f4f8f5;
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+.install-help-card h2{
+  color:#00e58a;
+  font-size:19px;
+  margin-bottom:12px;
+}
+.install-help-card p{
+  color:#c0cbc4;
+  font-size:14px;
+  line-height:1.7;
+  margin-bottom:15px;
+}
+.install-help-card button{
+  width:100%;
+  border:0;
+  border-radius:10px;
+  padding:12px;
+  background:#00e58a;
+  color:#04130b;
+  font-weight:800;
+}
 </style>
 </head>
 
@@ -209,7 +250,19 @@ nav button.active::after{content:"";position:absolute;top:-7px;left:27%;right:27
   </nav>
 </div>
 
-<button id="install-app">↓ Install App</button>
+<button id="install-app" type="button">↓ Install App</button>
+
+<div id="install-help">
+  <div class="install-help-card">
+    <h2>Install Growth Trade</h2>
+    <p id="install-help-text">
+      Chrome ke top-right 3 dots (⋮) par tap karo.
+      Phir "Install app" ya "Add to Home screen" select karo.
+      Screen par aane wale instructions follow karo.
+    </p>
+    <button id="close-install-help" type="button">GOT IT</button>
+  </div>
+</div>
 
 <script src="https://s3.tradingview.com/tv.js"></script>
 <script>
@@ -320,30 +373,49 @@ window.onload = () => loadWidget('crypto', document.querySelector('#bottom-nav b
 /* PWA installation */
 let deferredInstallPrompt = null;
 const installButton = document.getElementById('install-app');
+const installHelp = document.getElementById('install-help');
+const closeInstallHelp = document.getElementById('close-install-help');
 
 window.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
   deferredInstallPrompt = event;
-  installButton.style.display = 'block';
 });
 
 installButton.addEventListener('click', async () => {
-  if (!deferredInstallPrompt) return;
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
 
-  deferredInstallPrompt.prompt();
-  const choice = await deferredInstallPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      installButton.style.display = 'none';
+    }
 
-  if (choice.outcome === 'accepted') {
-    installButton.style.display = 'none';
+    deferredInstallPrompt = null;
+  } else {
+    installHelp.style.display = 'flex';
   }
+});
 
-  deferredInstallPrompt = null;
+closeInstallHelp.addEventListener('click', () => {
+  installHelp.style.display = 'none';
+});
+
+installHelp.addEventListener('click', (event) => {
+  if (event.target === installHelp) {
+    installHelp.style.display = 'none';
+  }
 });
 
 window.addEventListener('appinstalled', () => {
   installButton.style.display = 'none';
   deferredInstallPrompt = null;
 });
+
+/* Detect an already installed app */
+if (window.matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true) {
+  installButton.style.display = 'none';
+}
 </script>
 
 <script>
