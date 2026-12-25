@@ -54,12 +54,12 @@ jobs:
 
       - name: Create Android project
         run: |
-          test -f icons/icon-512.png
+          test -f icon-512.png
 
           mkdir -p app/src/main/java/com/growthtrade/community
           mkdir -p app/src/main/res/drawable-nodpi
 
-          cp icons/icon-512.png app/src/main/res/drawable-nodpi/ic_launcher.png
+          cp icon-512.png app/src/main/res/drawable-nodpi/ic_launcher.png
 
           cat > settings.gradle <<'EOF'
           pluginManagement {
@@ -101,14 +101,15 @@ jobs:
                   applicationId 'com.growthtrade.community'
                   minSdk 23
                   targetSdk 35
-                  versionCode 2
-                  versionName '1.1'
+                  versionCode 3
+                  versionName '1.2'
               }
           }
           EOF
 
           cat > app/src/main/AndroidManifest.xml <<'EOF'
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
               <uses-permission android:name="android.permission.INTERNET"/>
 
               <application
